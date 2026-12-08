@@ -1,7 +1,7 @@
 """Due email dispatch with approval, demo, stop-event, and provider gates."""
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from app.config import Settings
@@ -14,7 +14,7 @@ from app.services.schedule import ET, within_send_window
 
 
 def send_due_steps(db: Database, settings: Settings, now: datetime | None = None) -> dict[str, int]:
-    now = now or datetime.now(UTC)
+    now = now or datetime.now(timezone.utc)
     if not within_send_window(now):
         return {"sent": 0, "skipped_outside_window": 1, "failed": 0}
     provider = GmailProvider() if settings.outreach_live else OutboxProvider(Path(settings.export_dir) / "outbox")

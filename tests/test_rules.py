@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 
 from conftest import add_signal, make_company
 
@@ -79,9 +79,9 @@ def test_contact_and_company_cooldown_with_same_campaign_exception(db, qualified
         conn.execute("INSERT INTO campaigns(id,name,start_date,status,created_at) VALUES ('old','Old','2027-01-01','review',?)", (utc_now(),))
         conn.execute("""INSERT INTO sequences(id,campaign_id,contact_id,company_id,root_subject,status,started_at,created_at)
             VALUES ('seq_old','old',?,?,'Subject','active',?,?)""", (contact_id, company_id, "2027-01-01T14:00:00+00:00", utc_now()))
-        assert suppression_reason(conn, contact, datetime(2027, 1, 20, tzinfo=UTC)) is not None
-        assert suppression_reason(conn, contact, datetime(2027, 1, 20, tzinfo=UTC), "old") is None
-        assert suppression_reason(conn, contact, datetime(2027, 5, 1, tzinfo=UTC)) is None
+        assert suppression_reason(conn, contact, datetime(2027, 1, 20, tzinfo=timezone.utc)) is not None
+        assert suppression_reason(conn, contact, datetime(2027, 1, 20, tzinfo=timezone.utc), "old") is None
+        assert suppression_reason(conn, contact, datetime(2027, 5, 1, tzinfo=timezone.utc)) is None
 
 
 def test_permanent_suppression_blocks_eligibility(db, qualified):

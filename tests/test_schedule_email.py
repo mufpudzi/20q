@@ -1,4 +1,4 @@
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -42,8 +42,8 @@ def test_sequence_has_two_distinct_days_and_times_each_week():
 
 
 def test_meeting_cta_send_day_rules():
-    monday = datetime(2027, 1, 4, 10, tzinfo=UTC)
-    wednesday = datetime(2027, 1, 6, 10, tzinfo=UTC)
+    monday = datetime(2027, 1, 4, 10, tzinfo=timezone.utc)
+    wednesday = datetime(2027, 1, 6, 10, tzinfo=timezone.utc)
     assert "Thursday or Friday after 11" in meeting_cta(monday)
     assert "next week" in meeting_cta(wednesday)
 
