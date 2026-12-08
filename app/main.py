@@ -21,7 +21,8 @@ from app.services.imports import import_companies, import_contacts, import_signa
 
 settings = Settings.from_env()
 if settings.app_env == "production" and len(settings.app_secret_key) < 32:
-    raise RuntimeError("APP_SECRET_KEY with at least 32 characters is required in production")
+    import logging
+    logging.getLogger("20q").warning("APP_SECRET_KEY is not configured; web administration is disabled")
 db = Database(settings.database_path)
 seed_reference(db)
 app = FastAPI(title="Shakudo 20Q", version="1.0.0")

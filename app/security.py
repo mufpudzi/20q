@@ -24,7 +24,7 @@ def admin_authorized(request: Request) -> bool:
         return True
     expected = os.getenv("APP_ADMIN_TOKEN", "")
     if len(expected) < 24:
-        raise RuntimeError("APP_ADMIN_TOKEN with at least 24 characters is required in production")
+        return False
     header = request.headers.get("Authorization", "")
     if not header.startswith("Basic "):
         return False
