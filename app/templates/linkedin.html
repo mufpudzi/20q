@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}LinkedIn queues · 20Q{% endblock %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">Monthly social touch</span><h1>LinkedIn queues</h1><p>50 connection notes and a separate 50 InMails. Only an approved official API can send them.</p></div></div>
+<div class="grid grid-2">{% for b in batches %}<div class="stat"><span class="stat-label">{{ b.month }} · {{ b.kind }}</span><strong>50</strong><span class="pill warn">{{ b.status }}</span></div>{% endfor %}</div>
+<div class="cards">{% for i in items %}<article class="call-card"><div class="call-top"><div><span class="pill">{{ i.kind }}</span><h2>{{ i.full_name }}</h2><p>{{ i.title }} · {{ i.company_name }}</p></div><a href="{{ i.linkedin_url }}" target="_blank" rel="noreferrer">Profile ↗</a></div><p>{{ i.message }}</p><span class="pill warn">{{ i.status }}</span>{% if i.error %}<div class="error">{{ i.error }}</div>{% endif %}</article>{% endfor %}</div>
+{% endblock %}

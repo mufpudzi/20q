@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Sequences · 20Q{% endblock %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">Outreach</span><h1>Six-step sequences</h1><p>Five follow-ups stay in the first email thread. Replies and opt-outs stop every remaining step.</p></div></div>
+{% for c in campaigns %}<div class="callout"><strong>{{ c.name }}</strong><span class="pill {{ 'ok' if c.status == 'approved' else 'warn' }}">{{ c.status }}</span><div class="muted">Starts {{ c.start_date }} · Created {{ c.created_at }}</div></div>{% endfor %}
+<div class="table-wrap"><table><thead><tr><th>Contact</th><th>Campaign</th><th>Subject</th><th>Start</th><th>Progress</th><th>Status</th></tr></thead><tbody>{% for s in sequences %}<tr><td><a href="/sequences/{{ s.id }}">{{ s.full_name }}</a><small>{{ s.company_name }}</small></td><td>{{ s.campaign_name }}</td><td>{{ s.root_subject }}</td><td>{{ s.started_at[:10] }}</td><td>{{ s.sent }} / {{ s.steps }}</td><td><span class="pill">{{ s.status }}</span></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
